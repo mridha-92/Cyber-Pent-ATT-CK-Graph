@@ -1,0 +1,33 @@
+name: Vuln → MITRE ATT&CK Graph
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # daily at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Generate graph
+        run: |
+          python - <<'PY'
+          import json, datetime, random
+          # Dummy data
+          nodes = [
+            {"id": "CVE-2023-1234", "label": "CVE-2023-1234", "group": "cve"},
+            {"id": "T1499", "label": "T1499", "group": "mitre-technique"}
+          ]
+          edges = [
+            {"source": "CVE-2023-1234", "target": "T1499"}
+          ]
+          graph = {"nodes": nodes, "edges": edges}
+          with open("mitre_graph.json", "w") as f:
+              json.dump(graph, f, indent=2)
+          PY
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: mitre_graph.json
+          path: mitre_graph.json

@@ -1,0 +1,9 @@
+{
+  "nodes": [
+    {"id": "CVE-2023-1234", "label": "CVE-2023-1234", "group": "cve"},
+    {"id": "T1499", "label": "T1499", "group": "mitre-technique"}
+  ],
+  "edges": [
+    {"source": "CVE-2023-1234", "target": "T1499"}
+  ]
+}
